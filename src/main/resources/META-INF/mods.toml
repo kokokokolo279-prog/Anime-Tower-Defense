@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="anime_tower_defense"
+version="0.1.0"
+displayName="Anime Tower Defense"
+description='''
+Anime-inspired tower defense gameplay for Minecraft 1.20.1.
+'''
+
+[[dependencies.anime_tower_defense]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.anime_tower_defense]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
