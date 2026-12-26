@@ -65,7 +65,6 @@ public class WaveBeaconItem extends Item {
             health.setBaseValue(20.0D + wave * 2.0D);
             mob.setHealth((float) health.getValue());
         }
-        mob.getAttribute(Attributes.ATTACK_DAMAGE);
         level.addFreshEntity(mob);
     }
 
