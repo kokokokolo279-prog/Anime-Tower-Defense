@@ -9,6 +9,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -36,7 +39,7 @@ public final class TowerDefenseEvents {
         }
     }
 
-    private static void attackNearbyMonster(ServerLevel level, ArmorStand tower) {
+    @SubscribeEvent\n    public static void onMonsterKilled(LivingDeathEvent event) {\n        if (!(event.getEntity() instanceof Monster)) return;\n        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;\n        int coins = player.getPersistentData().getInt("atd_coins") + 10;\n        player.getPersistentData().putInt("atd_coins", coins);\n        player.displayClientMessage(Component.literal("+10 монет | Баланс: " + coins).withStyle(ChatFormatting.GOLD), true);\n    }\n\n    private static void attackNearbyMonster(ServerLevel level, ArmorStand tower) {
         var data = tower.getPersistentData();
         long now = level.getGameTime();
         if (now < data.getLong("atd_next_attack")) return;
@@ -51,7 +54,17 @@ public final class TowerDefenseEvents {
         float damage = Math.max(1.0F, data.getFloat("atd_damage"));
         int cooldown = Math.max(5, data.getInt("atd_cooldown"));
         data.putLong("atd_next_attack", now + cooldown);
-        target.hurt(level.damageSources().magic(), damage);
+        ServerPlayer owner = null;
+        String ownerId = data.getString("atd_owner");
+        if (!ownerId.isBlank()) {
+            try {
+                owner = level.getServer().getPlayerList().getPlayer(UUID.fromString(ownerId));
+            } catch (IllegalArgumentException ignored) {
+                owner = null;
+            }
+        }
+        if (owner != null) target.hurt(level.damageSources().playerAttack(owner), damage);
+        else target.hurt(level.damageSources().magic(), damage);
         level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6D,
                 target.getZ(), 7, 0.25D, 0.25D, 0.25D, 0.03D);
     }
