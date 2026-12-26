@@ -87,7 +87,7 @@ public class WaveBeaconItem extends Item {
         double radius = 9.0D + level.getRandom().nextDouble() * 5.0D;
         int x = player.blockPosition().getX() + (int) Math.round(Math.cos(angle) * radius);
         int z = player.blockPosition().getZ() + (int) Math.round(Math.sin(angle) * radius);
-        BlockPos ground = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        mob.moveTo(x + 0.5D, ground.getY(), z + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
+        int groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        mob.moveTo(x + 0.5D, groundY, z + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
     }
 }
