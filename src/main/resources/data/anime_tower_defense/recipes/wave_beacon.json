@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["RER", "EBE", "RER"],
+  "key": {
+    "R": { "item": "minecraft:redstone_block" },
+    "E": { "item": "minecraft:emerald" },
+    "B": { "item": "minecraft:beacon" }
+  },
+  "result": {
+    "item": "anime_tower_defense:wave_beacon",
+    "count": 1
+  }
+}
