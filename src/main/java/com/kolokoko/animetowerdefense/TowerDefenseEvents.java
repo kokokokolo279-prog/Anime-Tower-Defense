@@ -9,6 +9,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraft.commands.Commands;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.ChatFormatting;
@@ -22,6 +24,22 @@ import java.util.UUID;
 @Mod.EventBusSubscriber(modid = AnimeTowerDefense.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class TowerDefenseEvents {
     private TowerDefenseEvents() {}
+
+    @SubscribeEvent
+    public static void registerCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("atd")
+                .then(Commands.literal("stats")
+                        .executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            int coins = player.getPersistentData().getInt("atd_coins");
+                            int wave = player.getPersistentData().getInt("atd_wave");
+                            player.sendSystemMessage(Component.literal("=== ANIME TOWER DEFENSE ===")
+                                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                            player.sendSystemMessage(Component.literal("Монеты: " + coins).withStyle(ChatFormatting.YELLOW));
+                            player.sendSystemMessage(Component.literal("Текущая волна: " + wave).withStyle(ChatFormatting.RED));
+                            return 1;
+                        })));
+    }
 
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
