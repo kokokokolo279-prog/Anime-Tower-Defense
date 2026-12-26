@@ -2,6 +2,7 @@ package com.kolokoko.animetowerdefense.registry;
 
 import com.kolokoko.animetowerdefense.AnimeTowerDefense;
 import com.kolokoko.animetowerdefense.item.SummonTicketItem;
+import com.kolokoko.animetowerdefense.item.UnitCardItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -15,7 +16,7 @@ public final class ModItems {
             "summon_ticket", () -> new SummonTicketItem(new Item.Properties().stacksTo(16)));
 
     public static final RegistryObject<Item> UNIT_CARD = ITEMS.register(
-            "unit_card", () -> new Item(new Item.Properties().stacksTo(1)));
+            "unit_card", () -> new UnitCardItem(new Item.Properties().stacksTo(1)));
 
     private ModItems() {}
 }
