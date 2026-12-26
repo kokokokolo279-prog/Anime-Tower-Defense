@@ -3,6 +3,7 @@ package com.kolokoko.animetowerdefense.registry;
 import com.kolokoko.animetowerdefense.AnimeTowerDefense;
 import com.kolokoko.animetowerdefense.item.SummonTicketItem;
 import com.kolokoko.animetowerdefense.item.UnitCardItem;
+import com.kolokoko.animetowerdefense.item.WaveBeaconItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,6 +18,9 @@ public final class ModItems {
 
     public static final RegistryObject<Item> UNIT_CARD = ITEMS.register(
             "unit_card", () -> new UnitCardItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> WAVE_BEACON = ITEMS.register(
+            "wave_beacon", () -> new WaveBeaconItem(new Item.Properties().stacksTo(1)));
 
     private ModItems() {}
 }
