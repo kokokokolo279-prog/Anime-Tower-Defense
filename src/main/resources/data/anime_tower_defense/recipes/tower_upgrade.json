@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:diamond" },
+    { "item": "minecraft:gold_ingot" },
+    { "item": "minecraft:redstone" }
+  ],
+  "result": {
+    "item": "anime_tower_defense:tower_upgrade",
+    "count": 1
+  }
+}
