@@ -1,5 +1,7 @@
 package com.kolokoko.animetowerdefense;
 
+import com.kolokoko.animetowerdefense.registry.ModItems;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -39,7 +42,27 @@ public final class TowerDefenseEvents {
                             player.sendSystemMessage(Component.literal("Текущая волна: " + wave)
                                     .withStyle(ChatFormatting.RED));
                             return 1;
-                        })));
+                        }))
+                .then(Commands.literal("shop")
+                        .then(Commands.literal("ticket")
+                                .executes(context -> {
+                                    ServerPlayer player = context.getSource().getPlayerOrException();
+                                    int coins = player.getPersistentData().getInt("atd_coins");
+                                    int price = 100;
+                                    if (coins < price) {
+                                        player.sendSystemMessage(Component.literal("Нужно 100 монет. Сейчас у тебя: " + coins)
+                                                .withStyle(ChatFormatting.RED));
+                                        return 0;
+                                    }
+                                    player.getPersistentData().putInt("atd_coins", coins - price);
+                                    ItemStack ticket = new ItemStack(ModItems.SUMMON_TICKET.get());
+                                    if (!player.getInventory().add(ticket)) {
+                                        player.drop(ticket, false);
+                                    }
+                                    player.sendSystemMessage(Component.literal("Куплен билет призыва за 100 монет!")
+                                            .withStyle(ChatFormatting.GREEN));
+                                    return 1;
+                                }))));
     }
 
     @SubscribeEvent
