@@ -1,19 +1,18 @@
 package com.kolokoko.animetowerdefense;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraft.commands.Commands;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.ChatFormatting;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -35,8 +34,10 @@ public final class TowerDefenseEvents {
                             int wave = player.getPersistentData().getInt("atd_wave");
                             player.sendSystemMessage(Component.literal("=== ANIME TOWER DEFENSE ===")
                                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-                            player.sendSystemMessage(Component.literal("Монеты: " + coins).withStyle(ChatFormatting.YELLOW));
-                            player.sendSystemMessage(Component.literal("Текущая волна: " + wave).withStyle(ChatFormatting.RED));
+                            player.sendSystemMessage(Component.literal("Монеты: " + coins)
+                                    .withStyle(ChatFormatting.YELLOW));
+                            player.sendSystemMessage(Component.literal("Текущая волна: " + wave)
+                                    .withStyle(ChatFormatting.RED));
                             return 1;
                         })));
     }
@@ -51,13 +52,25 @@ public final class TowerDefenseEvents {
             for (ArmorStand tower : level.getEntitiesOfClass(ArmorStand.class,
                     player.getBoundingBox().inflate(48.0D),
                     stand -> stand.getPersistentData().getBoolean("atd_tower"))) {
-                if (!processed.add(tower.getUUID())) continue;
-                attackNearbyMonster(level, tower);
+                if (processed.add(tower.getUUID())) {
+                    attackNearbyMonster(level, tower);
+                }
             }
         }
     }
 
-    @SubscribeEvent\n    public static void onMonsterKilled(LivingDeathEvent event) {\n        if (!(event.getEntity() instanceof Monster)) return;\n        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;\n        int coins = player.getPersistentData().getInt("atd_coins") + 10;\n        player.getPersistentData().putInt("atd_coins", coins);\n        player.displayClientMessage(Component.literal("+10 монет | Баланс: " + coins).withStyle(ChatFormatting.GOLD), true);\n    }\n\n    private static void attackNearbyMonster(ServerLevel level, ArmorStand tower) {
+    @SubscribeEvent
+    public static void onMonsterKilled(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof Monster)) return;
+        if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
+
+        int coins = player.getPersistentData().getInt("atd_coins") + 10;
+        player.getPersistentData().putInt("atd_coins", coins);
+        player.displayClientMessage(
+                Component.literal("+10 монет | Баланс: " + coins).withStyle(ChatFormatting.GOLD), true);
+    }
+
+    private static void attackNearbyMonster(ServerLevel level, ArmorStand tower) {
         var data = tower.getPersistentData();
         long now = level.getGameTime();
         if (now < data.getLong("atd_next_attack")) return;
@@ -72,6 +85,7 @@ public final class TowerDefenseEvents {
         float damage = Math.max(1.0F, data.getFloat("atd_damage"));
         int cooldown = Math.max(5, data.getInt("atd_cooldown"));
         data.putLong("atd_next_attack", now + cooldown);
+
         ServerPlayer owner = null;
         String ownerId = data.getString("atd_owner");
         if (!ownerId.isBlank()) {
@@ -81,8 +95,13 @@ public final class TowerDefenseEvents {
                 owner = null;
             }
         }
-        if (owner != null) target.hurt(level.damageSources().playerAttack(owner), damage);
-        else target.hurt(level.damageSources().magic(), damage);
+
+        if (owner != null) {
+            target.hurt(level.damageSources().playerAttack(owner), damage);
+        } else {
+            target.hurt(level.damageSources().magic(), damage);
+        }
+
         level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() * 0.6D,
                 target.getZ(), 7, 0.25D, 0.25D, 0.25D, 0.03D);
     }
