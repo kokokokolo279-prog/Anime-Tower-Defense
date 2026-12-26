@@ -22,6 +22,7 @@ public class AnimeTowerDefense {
             event.accept(ModItems.SUMMON_TICKET);
             event.accept(ModItems.UNIT_CARD);
             event.accept(ModItems.WAVE_BEACON);
+            event.accept(ModItems.TOWER_UPGRADE);
         }
     }
 }
