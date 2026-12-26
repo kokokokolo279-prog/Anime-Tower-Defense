@@ -21,6 +21,7 @@ public class AnimeTowerDefense {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.SUMMON_TICKET);
             event.accept(ModItems.UNIT_CARD);
+            event.accept(ModItems.WAVE_BEACON);
         }
     }
 }
